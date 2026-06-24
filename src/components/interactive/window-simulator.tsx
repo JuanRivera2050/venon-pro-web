@@ -3,76 +3,92 @@
 import { useState } from "react";
 import { useReducedMotion } from "motion/react";
 import * as m from "motion/react-m";
+import { AnimatePresence } from "motion/react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { SectionWrapper } from "@/components/ui/section-wrapper";
 import { Card, CardContent } from "@/components/ui/card";
+import { WindowSvg, type WindowMaterial, type WindowType } from "@/components/visual/window-svg";
+import { StaggerContainer, StaggerItem } from "@/components/ui/animate-in-view";
 import { cn } from "@/lib/utils";
-import { Info } from "lucide-react";
+import { FileText, Info, Layers, Ruler, Scissors } from "lucide-react";
 
-const windowTypes = [
+const windowTypes: { id: WindowType; label: string }[] = [
   { id: "corredera", label: "Corredera" },
   { id: "abatible", label: "Abatible" },
   { id: "fija", label: "Fija" },
-] as const;
+];
 
-type Material = "pvc" | "aluminio";
+const resultPanels = [
+  { id: "quote", label: "Cotización", icon: FileText, desc: "Propuesta comercial de referencia" },
+  { id: "materials", label: "Materiales", icon: Layers, desc: "Listado ilustrativo de perfiles y herrajes" },
+  { id: "glass", label: "Vidrios", icon: Ruler, desc: "Resumen de medidas y cantidades" },
+  { id: "cut", label: "Pauta de corte", icon: Scissors, desc: "Orientación para fabricación" },
+];
 
 export function WindowSimulator() {
   const reduceMotion = useReducedMotion();
-  const [material, setMaterial] = useState<Material>("pvc");
-  const [windowType, setWindowType] = useState<string>("corredera");
+  const [material, setMaterial] = useState<WindowMaterial>("pvc");
+  const [windowType, setWindowType] = useState<WindowType>("corredera");
   const [width, setWidth] = useState("1200");
   const [height, setHeight] = useState("1500");
   const [generated, setGenerated] = useState(false);
 
   const w = Math.min(Math.max(Number(width) || 1200, 600), 3000);
   const h = Math.min(Math.max(Number(height) || 1500, 600), 3000);
-  const aspectW = (w / Math.max(w, h)) * 100;
 
   return (
-    <SectionWrapper id="simulacion" variant="muted">
+    <SectionWrapper id="simulacion" variant="muted" pattern="blueprint">
       <SectionHeading
         id="simulacion-title"
         eyebrow="Experiencia interactiva"
         title="Visualiza el flujo de un proyecto"
-        description="Explora una simulación simplificada del recorrido desde las medidas hasta los entregables del proyecto."
+        description="Configura material, modelo y medidas. Observa cómo se representa la ventana y los entregables ilustrativos del proceso."
         align="center"
       />
 
-      <div className="mx-auto grid max-w-4xl gap-6 lg:grid-cols-2">
-        <Card className="border-border/80 shadow-sm">
-          <CardContent className="space-y-5 p-6">
+      <div className="mx-auto grid max-w-5xl gap-8 lg:grid-cols-[1fr_1.1fr]">
+        <Card className="card-depth border-brand-primary/10">
+          <CardContent className="space-y-5 p-6 md:p-7">
             <fieldset>
-              <legend className="mb-2 text-sm font-semibold text-brand-slate">
+              <legend className="mb-3 text-sm font-semibold text-brand-slate">
                 Material
               </legend>
               <div className="flex gap-2">
-                {(["pvc", "aluminio"] as const).map((m) => (
-                  <button
-                    key={m}
+                {(["pvc", "aluminio"] as const).map((mat) => (
+                  <m.button
+                    key={mat}
                     type="button"
                     onClick={() => {
-                      setMaterial(m);
+                      setMaterial(mat);
                       setGenerated(false);
                     }}
+                    whileHover={reduceMotion ? undefined : { scale: 1.02 }}
+                    whileTap={reduceMotion ? undefined : { scale: 0.98 }}
                     className={cn(
-                      "flex-1 rounded-lg border px-4 py-2.5 text-sm font-medium capitalize transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent",
-                      material === m
-                        ? "border-brand-primary bg-brand-primary text-white"
+                      "relative flex-1 overflow-hidden rounded-xl border px-4 py-3 text-sm font-medium capitalize transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent",
+                      material === mat
+                        ? "border-brand-primary bg-brand-primary text-white shadow-sm"
                         : "border-border bg-background hover:bg-muted"
                     )}
                   >
-                    {m === "pvc" ? "PVC" : "Aluminio"}
-                  </button>
+                    {mat === "pvc" ? "PVC" : "Aluminio"}
+                    {material === mat && (
+                      <m.div
+                        layoutId="material-indicator"
+                        className="absolute inset-x-0 bottom-0 h-0.5 bg-brand-accent"
+                        transition={{ duration: 0.35 }}
+                      />
+                    )}
+                  </m.button>
                 ))}
               </div>
             </fieldset>
 
             <fieldset>
-              <legend className="mb-2 text-sm font-semibold text-brand-slate">
+              <legend className="mb-3 text-sm font-semibold text-brand-slate">
                 Tipo de ventana
               </legend>
               <div className="flex flex-wrap gap-2">
@@ -85,10 +101,10 @@ export function WindowSimulator() {
                       setGenerated(false);
                     }}
                     className={cn(
-                      "rounded-lg border px-3 py-2 text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent",
+                      "rounded-xl border px-4 py-2.5 text-sm transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent",
                       windowType === type.id
-                        ? "border-brand-primary bg-brand-primary/10 text-brand-primary"
-                        : "border-border hover:bg-muted"
+                        ? "border-brand-primary bg-brand-primary/10 text-brand-primary shadow-sm"
+                        : "border-border hover:bg-muted hover:shadow-sm"
                     )}
                   >
                     {type.label}
@@ -110,7 +126,7 @@ export function WindowSimulator() {
                     setWidth(e.target.value);
                     setGenerated(false);
                   }}
-                  className="mt-1.5"
+                  className="mt-1.5 font-mono"
                 />
               </div>
               <div>
@@ -125,20 +141,20 @@ export function WindowSimulator() {
                     setHeight(e.target.value);
                     setGenerated(false);
                   }}
-                  className="mt-1.5"
+                  className="mt-1.5 font-mono"
                 />
               </div>
             </div>
 
             <Button
               onClick={() => setGenerated(true)}
-              className="w-full bg-brand-primary hover:bg-brand-primary/90"
+              className="h-11 w-full bg-brand-primary text-base hover:bg-brand-primary/90"
             >
               Generar vista
             </Button>
 
-            <p className="flex items-start gap-2 text-xs leading-relaxed text-muted-foreground">
-              <Info className="mt-0.5 size-3.5 shrink-0" aria-hidden />
+            <p className="flex items-start gap-2 rounded-lg border border-brand-accent/20 bg-brand-accent/5 p-3 text-xs leading-relaxed text-muted-foreground">
+              <Info className="mt-0.5 size-3.5 shrink-0 text-brand-accent" aria-hidden />
               Simulación visual de referencia. Los cálculos reales se realizan
               dentro de NuveraPRO.
             </p>
@@ -146,89 +162,89 @@ export function WindowSimulator() {
         </Card>
 
         <div className="space-y-4">
-          <Card className="border-border/80 shadow-sm">
-            <CardContent className="p-6">
-              <p className="mb-4 text-sm font-semibold text-brand-slate">
-                Representación gráfica
-              </p>
-              <m.div
-                animate={
-                  generated && !reduceMotion
-                    ? { scale: [1, 1.02, 1] }
-                    : { scale: 1 }
-                }
-                transition={{ duration: 0.5 }}
-                className="mx-auto flex max-w-[220px] items-center justify-center"
-              >
-                <div
-                  className={cn(
-                    "relative rounded border-4 bg-sky-50/80",
-                    material === "pvc"
-                      ? "border-emerald-600/70"
-                      : "border-slate-500/70"
-                  )}
-                  style={{
-                    width: `${aspectW}%`,
-                    aspectRatio: `${w}/${h}`,
-                    minWidth: "120px",
-                    maxWidth: "220px",
-                  }}
-                >
-                  {windowType === "corredera" && (
-                    <div className="absolute inset-y-3 left-1/2 w-0.5 -translate-x-1/2 bg-current opacity-30" />
-                  )}
-                  {windowType === "abatible" && (
-                    <div className="absolute inset-3 border border-dashed border-current opacity-30" />
-                  )}
-                  <span className="absolute -top-5 left-1/2 -translate-x-1/2 text-xs font-mono text-muted-foreground">
-                    {w} mm
-                  </span>
-                  <span className="absolute top-1/2 -left-8 -translate-y-1/2 -rotate-90 text-xs font-mono text-muted-foreground">
-                    {h} mm
-                  </span>
-                </div>
-              </m.div>
-              {!generated && (
-                <p className="mt-4 text-center text-sm text-muted-foreground">
-                  Configura el proyecto y presiona &quot;Generar vista&quot;
+          <Card className="card-depth overflow-hidden">
+            <CardContent className="p-6 md:p-7">
+              <div className="mb-4 flex items-center justify-between">
+                <p className="text-sm font-semibold text-brand-slate">
+                  Representación gráfica
                 </p>
-              )}
+                <span
+                  className={cn(
+                    "rounded-full px-2.5 py-0.5 text-[10px] font-semibold uppercase",
+                    material === "pvc"
+                      ? "bg-emerald-500/15 text-emerald-700"
+                      : "bg-slate-500/15 text-slate-600"
+                  )}
+                >
+                  {material === "pvc" ? "PVC" : "Aluminio"}
+                </span>
+              </div>
+
+              <div className="relative flex min-h-[260px] items-center justify-center rounded-xl border border-dashed border-brand-primary/15 bg-linear-to-br from-white to-brand-muted/50 p-6">
+                <AnimatePresence mode="wait">
+                  <m.div
+                    key={`${material}-${windowType}-${generated}`}
+                    initial={reduceMotion || !generated ? false : { opacity: 0, scale: 0.92 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    exit={reduceMotion ? undefined : { opacity: 0, scale: 0.95 }}
+                    transition={{ duration: 0.45 }}
+                  >
+                    <WindowSvg
+                      material={material}
+                      windowType={windowType}
+                      width={w}
+                      height={h}
+                      animate={generated}
+                      className="max-w-[200px]"
+                    />
+                  </m.div>
+                </AnimatePresence>
+
+                {!generated && (
+                  <p className="absolute bottom-4 left-0 right-0 text-center text-sm text-muted-foreground">
+                    Configura el proyecto y presiona &quot;Generar vista&quot;
+                  </p>
+                )}
+              </div>
             </CardContent>
           </Card>
 
-          {generated && (
-            <m.div
-              initial={reduceMotion ? false : { opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.4 }}
-            >
-              <Card className="border-brand-accent/30 bg-brand-accent/5 shadow-sm">
-                <CardContent className="p-6">
-                  <p className="mb-3 text-sm font-semibold text-brand-slate">
-                    Resultados ilustrativos
-                  </p>
-                  <ul className="space-y-2 text-sm text-muted-foreground">
-                    <li className="flex items-center gap-2">
-                      <span className="size-2 rounded-full bg-brand-primary" />
-                      Cotización — Propuesta comercial de referencia
-                    </li>
-                    <li className="flex items-center gap-2">
-                      <span className="size-2 rounded-full bg-brand-accent" />
-                      Materiales — Listado ilustrativo de perfiles y herrajes
-                    </li>
-                    <li className="flex items-center gap-2">
-                      <span className="size-2 rounded-full bg-brand-primary" />
-                      Vidrios — Resumen de medidas y cantidades
-                    </li>
-                    <li className="flex items-center gap-2">
-                      <span className="size-2 rounded-full bg-brand-accent" />
-                      Pauta de corte — Orientación para fabricación
-                    </li>
-                  </ul>
-                </CardContent>
-              </Card>
-            </m.div>
-          )}
+          <AnimatePresence>
+            {generated && (
+              <m.div
+                initial={reduceMotion ? false : { opacity: 0, height: 0 }}
+                animate={{ opacity: 1, height: "auto" }}
+                exit={reduceMotion ? undefined : { opacity: 0, height: 0 }}
+                transition={{ duration: 0.45 }}
+              >
+                <Card className="border-brand-accent/25 bg-linear-to-br from-brand-accent/8 to-white shadow-card">
+                  <CardContent className="p-6">
+                    <p className="mb-4 text-sm font-semibold text-brand-slate">
+                      Resultados ilustrativos
+                    </p>
+                    <StaggerContainer className="grid gap-3 sm:grid-cols-2">
+                      {resultPanels.map((panel) => {
+                        const Icon = panel.icon;
+                        return (
+                          <StaggerItem key={panel.id}>
+                            <div className="flex gap-3 rounded-xl border border-border/60 bg-background/80 p-3 transition-shadow hover:shadow-sm">
+                              <div className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-brand-primary/10">
+                                <Icon className="size-4 text-brand-primary" aria-hidden />
+                              </div>
+                              <div>
+                                <p className="text-sm font-medium text-brand-slate">{panel.label}</p>
+                                <p className="text-xs text-muted-foreground">{panel.desc}</p>
+                              </div>
+                            </div>
+                          </StaggerItem>
+                        );
+                      })}
+                    </StaggerContainer>
+                  </CardContent>
+                </Card>
+              </m.div>
+            )}
+          </AnimatePresence>
         </div>
       </div>
     </SectionWrapper>

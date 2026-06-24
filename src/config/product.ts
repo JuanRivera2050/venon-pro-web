@@ -8,44 +8,34 @@ export const trustMessages = [
 
 export const problems = [
   {
-    title: "Cálculos repetitivos",
+    title: "El cliente espera demasiado",
     description:
-      "Cada proyecto exige volver a calcular perfiles, herrajes y vidrios desde cero.",
+      "Cada demora en la cotización reduce la probabilidad de cerrar la venta.",
   },
   {
-    title: "Cotizaciones lentas",
+    title: "Información repetida",
     description:
-      "El cliente espera una respuesta rápida y el proceso manual retrasa el cierre.",
+      "Ventas y producción vuelven a pedir y transcribir los mismos datos del proyecto.",
   },
   {
-    title: "Errores en medidas y materiales",
+    title: "Materiales calculados a mano",
     description:
-      "Un dato mal copiado puede generar compras incorrectas o retrabajos en taller.",
+      "Perfiles, herrajes y vidrios se estiman en planillas sin un listado claro.",
   },
   {
-    title: "Compras innecesarias",
+    title: "Medidas dispersas",
     description:
-      "Sin un listado claro, es fácil pedir de más o de menos material.",
+      "Las dimensiones quedan en papeles, mensajes o archivos que no se conectan con la cotización.",
   },
   {
-    title: "Información dispersa",
+    title: "Dependencia de una persona",
     description:
-      "Medidas en un archivo, cotización en otro y fabricación en una tercera fuente.",
+      "Si quien cotiza no está disponible, el taller pierde ritmo comercial y operativo.",
   },
   {
-    title: "Dependencia de una sola persona",
+    title: "Cotización poco útil para taller",
     description:
-      "Si quien cotiza no está disponible, el flujo comercial se detiene.",
-  },
-  {
-    title: "Respuesta lenta al cliente",
-    description:
-      "Revisar planillas y recalcular retrasa la entrega de propuestas comerciales.",
-  },
-  {
-    title: "Presentaciones poco profesionales",
-    description:
-      "Cotizaciones improvisadas no reflejan el nivel real de tu empresa.",
+      "La propuesta comercial no siempre entrega la información que fabricación necesita.",
   },
 ] as const;
 

@@ -4,8 +4,9 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { Menu } from "lucide-react";
 import { siteConfig } from "@/config/site";
-import { navigationItems } from "@/config/navigation";
+import { navigationItems, mobileNavigationItems } from "@/config/navigation";
 import { Button } from "@/components/ui/button";
+import { WhatsAppCTA } from "@/components/conversion/whatsapp-cta";
 import { CtaButton } from "@/components/ui/cta-button";
 import {
   Sheet,
@@ -15,7 +16,6 @@ import {
   SheetTrigger,
 } from "@/components/ui/sheet";
 import { cn } from "@/lib/utils";
-import { ctaLabels } from "@/lib/links";
 
 export function Header() {
   const [scrolled, setScrolled] = useState(false);
@@ -31,55 +31,45 @@ export function Header() {
   return (
     <header
       className={cn(
-        "fixed inset-x-0 top-0 z-50 border-b border-white/10 transition-all duration-300",
+        "fixed inset-x-0 top-0 z-50 border-b transition-all duration-300",
         scrolled
-          ? "bg-brand-slate/95 shadow-sm backdrop-blur-md"
-          : "bg-brand-slate/80 backdrop-blur-sm"
+          ? "border-navy/15 bg-navy/96 shadow-sm backdrop-blur-md"
+          : "border-white/8 bg-navy/88 backdrop-blur-sm"
       )}
     >
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
         <Link
           href="#inicio"
-          className="group flex items-center gap-2 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent"
+          className="group flex min-w-0 items-center gap-2.5 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-copper"
         >
           <span
-            className="flex size-9 items-center justify-center rounded-lg bg-brand-primary text-sm font-bold text-white"
+            className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-copper text-sm font-bold text-navy"
             aria-hidden
           >
             VP
           </span>
-          <div className="leading-tight">
-            <span className="block text-sm font-bold text-white">
+          <div className="min-w-0 leading-tight">
+            <span className="block truncate font-heading text-sm font-bold text-white">
               {siteConfig.channelName}
             </span>
-            <span className="hidden text-xs text-white/60 sm:block">
-              {siteConfig.productName}
-            </span>
+            <span className="hidden text-xs text-white/55 sm:block">{siteConfig.productName}</span>
           </div>
         </Link>
 
-        <nav
-          className="hidden items-center gap-1 lg:flex"
-          aria-label="Navegación principal"
-        >
+        <nav className="hidden items-center gap-1 lg:flex" aria-label="Navegación principal">
           {navigationItems.map((item) => (
             <Link
               key={item.href}
               href={item.href}
-              className="rounded-md px-3 py-2 text-sm text-white/80 transition-colors hover:bg-white/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent"
+              className="rounded-lg px-3 py-2 text-sm text-white/78 transition-colors hover:bg-white/8 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-copper"
             >
               {item.label}
             </Link>
           ))}
         </nav>
 
-        <div className="hidden items-center gap-2 lg:flex">
-          <CtaButton
-            variant="trial"
-            size="sm"
-            label={ctaLabels.trialShort}
-            className="bg-brand-accent text-brand-slate hover:bg-brand-accent/90 border-brand-accent font-semibold"
-          />
+        <div className="hidden lg:flex">
+          <WhatsAppCTA placement="header" variant="copper" size="sm" location="header" />
         </div>
 
         <Sheet open={open} onOpenChange={setOpen}>
@@ -93,29 +83,34 @@ export function Header() {
               <Menu className="size-5" />
             </Button>
           </SheetTrigger>
-          <SheetContent side="right" className="w-full max-w-sm">
+          <SheetContent side="right" className="w-full max-w-sm bg-ivory">
             <SheetHeader>
-              <SheetTitle>{siteConfig.channelName}</SheetTitle>
+              <SheetTitle className="font-heading text-navy">{siteConfig.channelName}</SheetTitle>
             </SheetHeader>
-            <nav
-              className="mt-6 flex flex-col gap-1"
-              aria-label="Navegación móvil"
-            >
-              {navigationItems.map((item) => (
+            <nav className="mt-6 flex flex-col gap-1" aria-label="Navegación móvil">
+              {mobileNavigationItems.map((item) => (
                 <Link
                   key={item.href}
                   href={item.href}
                   onClick={() => setOpen(false)}
-                  className="rounded-md px-3 py-3 text-base font-medium hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent"
+                  className="rounded-lg px-3 py-3 text-base font-medium text-navy hover:bg-navy/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-copper"
                 >
                   {item.label}
                 </Link>
               ))}
             </nav>
             <div className="mt-6 flex flex-col gap-3">
-              <CtaButton variant="trial" fullWidth label={ctaLabels.trialHero} />
-              <CtaButton variant="demo" fullWidth />
-              <CtaButton variant="advisor" fullWidth />
+              <WhatsAppCTA
+                placement="header"
+                fullWidth
+                variant="navy"
+                location="header_mobile_menu"
+              />
+              <CtaButton
+                variant="demo"
+                fullWidth
+                tracking={{ event: "demo_request_click", location: "header_mobile_menu" }}
+              />
             </div>
           </SheetContent>
         </Sheet>

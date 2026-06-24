@@ -18,29 +18,52 @@ export const siteConfig = {
   /** PENDIENTE: URL de acceso para clientes existentes */
   nuveraLoginUrl: "https://nuverapro.com/login-PENDIENTE",
 
-  /** PENDIENTE: URL externa de demostración, si aplica. Vacío usa ancla interna */
+  /** Ancla interna al formulario de demostración */
   demoUrl: "#solicitar-demo",
 
-  /** PENDIENTE: número WhatsApp con código de país, sin + ni espacios */
-  whatsappNumber: "PENDIENTE",
+  /** Número WhatsApp para enlace wa.me (sin + ni espacios) */
+  whatsappNumber: "56954232028",
 
-  /** PENDIENTE: URL completa de WhatsApp */
-  whatsappUrl: "https://wa.me/PENDIENTE",
+  /** Número visible en la interfaz */
+  whatsappDisplay: "+56 9 5423 2028",
 
-  /** PENDIENTE: correo de contacto del canal */
+  /** Mensaje inicial por defecto */
+  whatsappMessage:
+    "Hola Juan, quiero conocer NuveraPRO para mi empresa de ventanas.",
+
+  /** URL base de WhatsApp con mensaje por defecto codificado */
+  whatsappUrl:
+    "https://wa.me/56954232028?text=Hola%20Juan%2C%20quiero%20conocer%20NuveraPRO%20para%20mi%20empresa%20de%20ventanas.",
+
+  /** Mensajes contextuales para distintos puntos de conversión */
+  whatsappMessages: {
+    default:
+      "Hola Juan, quiero conocer NuveraPRO para mi empresa de ventanas.",
+    hero: "Hola Juan, quiero conocer NuveraPRO para mi empresa de ventanas.",
+    transformation:
+      "Hola Juan, quiero ver este proceso aplicado a mi empresa de ventanas.",
+    trial: "Hola Juan, quiero solicitar la prueba de 15 días de NuveraPRO.",
+    demo: "Hola Juan, quiero solicitar una demostración de NuveraPRO.",
+    faq: "Hola Juan, tengo una consulta sobre NuveraPRO para mi empresa de ventanas.",
+    plans:
+      "Hola Juan, quiero conocer los planes disponibles de NuveraPRO para mi empresa.",
+    pvc: "Hola Juan, quiero evaluar NuveraPRO para cotizar ventanas de PVC.",
+    aluminio:
+      "Hola Juan, quiero evaluar NuveraPRO para cotizar ventanas de aluminio.",
+    taller: "Hola Juan, tengo un taller pequeño y quiero conocer NuveraPRO.",
+    crecimiento:
+      "Hola Juan, tengo una empresa en crecimiento y quiero conocer NuveraPRO.",
+    consolidado:
+      "Hola Juan, soy un fabricante consolidado y quiero conocer NuveraPRO.",
+  },
+
   contactEmail: "contacto@ventanasprolatam.com",
 
-  /** PENDIENTE: sitio oficial del producto */
   nuveraWebsiteUrl: "https://nuverapro.com",
 
-  /**
-   * Identificador del canal para atribución.
-   * TODO: Reemplazar por el identificador oficial de afiliado o distribuidor
-   * entregado por NuveraPRO cuando esté disponible.
-   */
   channelParam: "ventanasprolatam",
 
-  /** PENDIENTE: endpoint externo del formulario. Vacío = fallback a WhatsApp */
+  /** Vacío = el formulario redirige a WhatsApp */
   formEndpoint: "" as string,
 
   trialDays: 15,
@@ -50,15 +73,15 @@ export const siteConfig = {
 
   seo: {
     title:
-      "Software para fabricantes de ventanas PVC y aluminio | Ventanas Pro LATAM",
+      "Software para cotizar ventanas PVC y aluminio | Ventanas Pro LATAM",
     description:
       "Cotiza ventanas en minutos con NuveraPRO. Software online para fabricantes: cotizaciones profesionales, listado de materiales, resumen de vidrios y pautas de corte. Canal de acompañamiento para Latinoamérica.",
     keywords: [
+      "software para cotizar ventanas",
+      "cotizador para ventanas PVC",
+      "cotizador para ventanas de aluminio",
       "software para fabricantes de ventanas",
-      "cotizador de ventanas PVC",
-      "cotizador de ventanas de aluminio",
-      "software para fábricas de ventanas",
-      "programa para cotizar ventanas",
+      "programa para calcular materiales de ventanas",
       "listado de materiales para ventanas",
       "pautas de corte PVC aluminio",
       "software ventanas Latinoamérica",

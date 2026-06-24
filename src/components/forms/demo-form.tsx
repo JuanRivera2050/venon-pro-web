@@ -3,11 +3,11 @@
 import { useState } from "react";
 import Link from "next/link";
 import { siteConfig } from "@/config/site";
-import { links } from "@/lib/links";
+import { buildWhatsAppUrl } from "@/lib/attribution";
+import { trackEvent } from "@/lib/analytics";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Textarea } from "@/components/ui/textarea";
 import { Checkbox } from "@/components/ui/checkbox";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { SectionWrapper } from "@/components/ui/section-wrapper";
@@ -18,20 +18,17 @@ import {
   type DemoFormData,
   type FormErrors,
 } from "@/lib/validations";
-import { buildWhatsAppUrl } from "@/lib/attribution";
-import { CheckCircle2, AlertCircle } from "lucide-react";
+import { links } from "@/lib/links";
+import { CheckCircle2, AlertCircle, Info } from "lucide-react";
 
 const initialData: DemoFormData = {
   name: "",
   company: "",
   country: "",
-  city: "",
   email: "",
   whatsapp: "",
   companyType: "",
   material: "",
-  monthlyQuotes: "",
-  message: "",
   privacyAccepted: false,
 };
 
@@ -39,8 +36,13 @@ export function DemoForm() {
   const [data, setData] = useState<DemoFormData>(initialData);
   const [errors, setErrors] = useState<FormErrors>({});
   const [status, setStatus] = useState<"idle" | "success" | "error">("idle");
+  const [started, setStarted] = useState(false);
 
   const update = (field: keyof DemoFormData, value: string | boolean) => {
+    if (!started) {
+      setStarted(true);
+      trackEvent("form_started", { location: "demo_form" });
+    }
     setData((prev) => ({ ...prev, [field]: value }));
     setErrors((prev) => ({ ...prev, [field]: undefined }));
     setStatus("idle");
@@ -56,7 +58,6 @@ export function DemoForm() {
     }
 
     if (siteConfig.formEndpoint && !siteConfig.formEndpoint.includes("PENDIENTE")) {
-      // Fase futura: enviar a endpoint externo configurado
       fetch(siteConfig.formEndpoint, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -66,6 +67,7 @@ export function DemoForm() {
           if (res.ok) {
             setStatus("success");
             setData(initialData);
+            trackEvent("form_completed", { location: "demo_form", channel: "api" });
           } else {
             setStatus("error");
           }
@@ -75,7 +77,9 @@ export function DemoForm() {
     }
 
     const message = buildDemoWhatsAppMessage(data);
-    const url = buildWhatsAppUrl(links.whatsapp, message);
+    const url = buildWhatsAppUrl(message);
+    trackEvent("form_completed", { location: "demo_form", channel: "whatsapp" });
+    trackEvent("demo_request_click", { location: "demo_form" });
     window.open(url, "_blank", "noopener,noreferrer");
     setStatus("success");
   };
@@ -85,13 +89,19 @@ export function DemoForm() {
       <SectionHeading
         id="demo-form-title"
         eyebrow="Contacto"
-        title="Solicita una demostración o asesoría"
-        description="Completa el formulario y te orientaremos sobre cómo evaluar NuveraPRO para tu empresa."
+        title="Solicitar una demostración"
+        description="Completa los datos esenciales. Te redirigiremos a WhatsApp para coordinar una demostración aplicada a tu operación."
         align="center"
       />
 
       <Card className="mx-auto max-w-2xl border-border/80 shadow-sm">
         <CardContent className="p-6 md:p-8">
+          <div className="mb-5 flex items-start gap-2 rounded-lg border border-brand-accent/20 bg-brand-accent/5 p-3 text-sm text-muted-foreground">
+            <Info className="mt-0.5 size-4 shrink-0 text-brand-accent" aria-hidden />
+            No almacenamos tus datos en este sitio. Al enviar, se abrirá WhatsApp con un
+            mensaje prellenado para {siteConfig.whatsappDisplay}.
+          </div>
+
           <form onSubmit={handleSubmit} noValidate className="space-y-5">
             <div className="grid gap-4 sm:grid-cols-2">
               <div>
@@ -104,9 +114,7 @@ export function DemoForm() {
                   className="mt-1.5"
                 />
                 {errors.name && (
-                  <p className="mt-1 text-xs text-destructive" role="alert">
-                    {errors.name}
-                  </p>
+                  <p className="mt-1 text-xs text-destructive" role="alert">{errors.name}</p>
                 )}
               </div>
               <div>
@@ -119,9 +127,7 @@ export function DemoForm() {
                   className="mt-1.5"
                 />
                 {errors.company && (
-                  <p className="mt-1 text-xs text-destructive" role="alert">
-                    {errors.company}
-                  </p>
+                  <p className="mt-1 text-xs text-destructive" role="alert">{errors.company}</p>
                 )}
               </div>
             </div>
@@ -137,43 +143,7 @@ export function DemoForm() {
                   className="mt-1.5"
                 />
                 {errors.country && (
-                  <p className="mt-1 text-xs text-destructive" role="alert">
-                    {errors.country}
-                  </p>
-                )}
-              </div>
-              <div>
-                <Label htmlFor="demo-city">Ciudad *</Label>
-                <Input
-                  id="demo-city"
-                  value={data.city}
-                  onChange={(e) => update("city", e.target.value)}
-                  aria-invalid={!!errors.city}
-                  className="mt-1.5"
-                />
-                {errors.city && (
-                  <p className="mt-1 text-xs text-destructive" role="alert">
-                    {errors.city}
-                  </p>
-                )}
-              </div>
-            </div>
-
-            <div className="grid gap-4 sm:grid-cols-2">
-              <div>
-                <Label htmlFor="demo-email">Correo *</Label>
-                <Input
-                  id="demo-email"
-                  type="email"
-                  value={data.email}
-                  onChange={(e) => update("email", e.target.value)}
-                  aria-invalid={!!errors.email}
-                  className="mt-1.5"
-                />
-                {errors.email && (
-                  <p className="mt-1 text-xs text-destructive" role="alert">
-                    {errors.email}
-                  </p>
+                  <p className="mt-1 text-xs text-destructive" role="alert">{errors.country}</p>
                 )}
               </div>
               <div>
@@ -187,34 +157,27 @@ export function DemoForm() {
                   className="mt-1.5"
                 />
                 {errors.whatsapp && (
-                  <p className="mt-1 text-xs text-destructive" role="alert">
-                    {errors.whatsapp}
-                  </p>
+                  <p className="mt-1 text-xs text-destructive" role="alert">{errors.whatsapp}</p>
                 )}
               </div>
             </div>
 
+            <div>
+              <Label htmlFor="demo-email">Correo *</Label>
+              <Input
+                id="demo-email"
+                type="email"
+                value={data.email}
+                onChange={(e) => update("email", e.target.value)}
+                aria-invalid={!!errors.email}
+                className="mt-1.5"
+              />
+              {errors.email && (
+                <p className="mt-1 text-xs text-destructive" role="alert">{errors.email}</p>
+              )}
+            </div>
+
             <div className="grid gap-4 sm:grid-cols-2">
-              <div>
-                <Label htmlFor="demo-company-type">Tipo de empresa *</Label>
-                <select
-                  id="demo-company-type"
-                  value={data.companyType}
-                  onChange={(e) => update("companyType", e.target.value)}
-                  aria-invalid={!!errors.companyType}
-                  className="mt-1.5 flex h-9 w-full rounded-lg border border-input bg-background px-3 text-sm shadow-xs outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50"
-                >
-                  <option value="">Seleccionar...</option>
-                  <option value="Taller pequeño">Taller pequeño</option>
-                  <option value="Empresa mediana">Empresa mediana</option>
-                  <option value="Fabricante consolidado">Fabricante consolidado</option>
-                </select>
-                {errors.companyType && (
-                  <p className="mt-1 text-xs text-destructive" role="alert">
-                    {errors.companyType}
-                  </p>
-                )}
-              </div>
               <div>
                 <Label htmlFor="demo-material">Material principal *</Label>
                 <select
@@ -230,41 +193,27 @@ export function DemoForm() {
                   <option value="Ambos">Ambos</option>
                 </select>
                 {errors.material && (
-                  <p className="mt-1 text-xs text-destructive" role="alert">
-                    {errors.material}
-                  </p>
+                  <p className="mt-1 text-xs text-destructive" role="alert">{errors.material}</p>
                 )}
               </div>
-            </div>
-
-            <div>
-              <Label htmlFor="demo-quotes">
-                Cantidad aproximada de cotizaciones mensuales *
-              </Label>
-              <Input
-                id="demo-quotes"
-                placeholder="Ej: 10, 25, 50..."
-                value={data.monthlyQuotes}
-                onChange={(e) => update("monthlyQuotes", e.target.value)}
-                aria-invalid={!!errors.monthlyQuotes}
-                className="mt-1.5"
-              />
-              {errors.monthlyQuotes && (
-                <p className="mt-1 text-xs text-destructive" role="alert">
-                  {errors.monthlyQuotes}
-                </p>
-              )}
-            </div>
-
-            <div>
-              <Label htmlFor="demo-message">Mensaje (opcional)</Label>
-              <Textarea
-                id="demo-message"
-                value={data.message}
-                onChange={(e) => update("message", e.target.value)}
-                className="mt-1.5"
-                rows={3}
-              />
+              <div>
+                <Label htmlFor="demo-company-type">Tipo de empresa *</Label>
+                <select
+                  id="demo-company-type"
+                  value={data.companyType}
+                  onChange={(e) => update("companyType", e.target.value)}
+                  aria-invalid={!!errors.companyType}
+                  className="mt-1.5 flex h-9 w-full rounded-lg border border-input bg-background px-3 text-sm shadow-xs outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50"
+                >
+                  <option value="">Seleccionar...</option>
+                  <option value="Taller pequeño">Taller pequeño</option>
+                  <option value="Empresa en crecimiento">Empresa en crecimiento</option>
+                  <option value="Fabricante consolidado">Fabricante consolidado</option>
+                </select>
+                {errors.companyType && (
+                  <p className="mt-1 text-xs text-destructive" role="alert">{errors.companyType}</p>
+                )}
+              </div>
             </div>
 
             <div className="flex items-start gap-3">
@@ -276,19 +225,14 @@ export function DemoForm() {
               />
               <Label htmlFor="demo-privacy" className="text-sm leading-relaxed font-normal">
                 Acepto la{" "}
-                <Link
-                  href={links.privacy}
-                  className="text-brand-primary underline-offset-4 hover:underline"
-                >
+                <Link href={links.privacy} className="text-brand-primary underline-offset-4 hover:underline">
                   política de privacidad
                 </Link>{" "}
                 *
               </Label>
             </div>
             {errors.privacyAccepted && (
-              <p className="text-xs text-destructive" role="alert">
-                {errors.privacyAccepted}
-              </p>
+              <p className="text-xs text-destructive" role="alert">{errors.privacyAccepted}</p>
             )}
 
             {status === "success" && (
@@ -297,7 +241,7 @@ export function DemoForm() {
                 role="status"
               >
                 <CheckCircle2 className="size-4 shrink-0" aria-hidden />
-                Solicitud preparada. Si no se abrió WhatsApp, contáctanos por correo.
+                Serás redirigido a WhatsApp. Si no se abrió, escríbenos al {siteConfig.whatsappDisplay}.
               </div>
             )}
 
@@ -311,11 +255,8 @@ export function DemoForm() {
               </div>
             )}
 
-            <Button
-              type="submit"
-              className="w-full bg-brand-primary hover:bg-brand-primary/90 h-11"
-            >
-              Enviar solicitud
+            <Button type="submit" className="h-11 w-full bg-brand-primary hover:bg-brand-primary/90">
+              Solicitar demostración por WhatsApp
             </Button>
           </form>
         </CardContent>

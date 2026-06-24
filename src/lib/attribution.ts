@@ -15,10 +15,6 @@ function isBrowser(): boolean {
   return typeof window !== "undefined";
 }
 
-/**
- * Lee parámetros UTM de la URL actual y los persiste en sessionStorage.
- * No almacena ni transmite datos personales.
- */
 export function captureAttributionFromUrl(): void {
   if (!isBrowser()) return;
 
@@ -52,12 +48,16 @@ export function getStoredAttribution(): UtmParams {
   }
 }
 
-/**
- * Construye URL hacia NuveraPRO con UTM almacenados y parámetro de canal.
- *
- * TODO: Reemplazar `canal` por el identificador oficial de afiliado o
- * distribuidor entregado por NuveraPRO cuando esté disponible.
- */
+function buildAttributionRef(): string {
+  const attribution = getStoredAttribution();
+  const parts = [`canal=${siteConfig.channelParam}`];
+  for (const key of UTM_PARAMS) {
+    const value = attribution[key];
+    if (value) parts.push(`${key}=${value}`);
+  }
+  return parts.join(" | ");
+}
+
 export function buildNuveraUrl(baseUrl: string): string {
   if (!baseUrl || baseUrl.includes("PENDIENTE")) {
     return "#enlaces-pendientes";
@@ -79,15 +79,11 @@ export function buildNuveraUrl(baseUrl: string): string {
   }
 }
 
-export function buildWhatsAppUrl(
-  baseUrl: string,
-  message: string
-): string {
-  if (!baseUrl || baseUrl.includes("PENDIENTE")) {
-    return `mailto:${siteConfig.contactEmail}?subject=${encodeURIComponent("Consulta Ventanas Pro LATAM")}&body=${encodeURIComponent(message)}`;
-  }
-
-  const url = new URL(baseUrl);
-  url.searchParams.set("text", message);
-  return url.toString();
+/**
+ * Construye enlace wa.me con mensaje y referencia de atribución (sin datos personales).
+ */
+export function buildWhatsAppUrl(message: string): string {
+  const lines = [message.trim(), "", `Ref: ${buildAttributionRef()}`];
+  const text = encodeURIComponent(lines.join("\n"));
+  return `https://wa.me/${siteConfig.whatsappNumber}?text=${text}`;
 }

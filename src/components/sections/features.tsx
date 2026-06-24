@@ -1,12 +1,11 @@
 "use client";
 
-import { useReducedMotion } from "motion/react";
-import * as m from "motion/react-m";
 import { features } from "@/config/product";
+import { ctaLabels } from "@/lib/links";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { SectionWrapper } from "@/components/ui/section-wrapper";
-import { CtaButton } from "@/components/ui/cta-button";
-import { Card, CardContent } from "@/components/ui/card";
+import { Highlight } from "@/components/ui/highlighted-title";
+import { SectionCta } from "@/components/conversion/section-cta";
 import {
   Building2,
   FileText,
@@ -30,59 +29,81 @@ const iconMap = {
 };
 
 export function Features() {
-  const reduceMotion = useReducedMotion();
+  const [highlight, ...rest] = features;
+  const rowA = rest.slice(0, 3);
+  const rowB = rest.slice(3);
 
   return (
-    <SectionWrapper id="funcionalidades" variant="light">
+    <SectionWrapper id="funcionalidades" variant="ivory" pattern="blueprint" fullWidth>
       <SectionHeading
         id="funcionalidades-title"
         eyebrow="Capacidades"
-        title="Funcionalidades que conectan cotización y fabricación"
-        description="Cada herramienta resuelve un punto concreto del flujo diario en talleres y fábricas de ventanas."
+        title={
+          <>
+            Funcionalidades que <Highlight>conectan</Highlight> cotización y fabricación.
+          </>
+        }
+        description="Cada herramienta resuelve un punto concreto del flujo diario en talleres y fábricas."
       />
 
-      <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-        {features.map((feature, index) => {
+      <article className="mb-6 overflow-hidden rounded-3xl bg-navy shadow-elevated lg:grid lg:grid-cols-[1.1fr_1fr]">
+        <div className="relative flex min-h-[220px] items-end p-8 lg:p-10">
+          <div className="absolute inset-0 blueprint-lines-subtle opacity-25" aria-hidden />
+          <div className="relative">
+            {(() => {
+              const Icon = iconMap[highlight.icon];
+              return <Icon className="mb-4 size-8 text-copper" aria-hidden />;
+            })()}
+            <h3 className="font-heading text-2xl font-bold text-white md:text-3xl">
+              {highlight.title}
+            </h3>
+            <p className="mt-3 max-w-md text-sm leading-relaxed text-white/70">{highlight.what}</p>
+            <p className="mt-4 text-sm font-semibold text-copper">{highlight.result}</p>
+          </div>
+        </div>
+        <div className="flex items-center justify-center bg-graphite/40 p-8">
+          <MonitorSmartphone className="size-20 text-copper/40" aria-hidden />
+        </div>
+      </article>
+
+      <div className="grid gap-4 md:grid-cols-3">
+        {rowA.map((feature) => {
           const Icon = iconMap[feature.icon];
           return (
-            <m.div
+            <article
               key={feature.id}
-              initial={reduceMotion ? false : { opacity: 0, y: 18 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-30px" }}
-              transition={{ duration: 0.45, delay: (index % 4) * 0.06 }}
+              className="rounded-2xl border-l-4 border-l-copper bg-[#fdfbf7] p-6 shadow-card"
             >
-              <Card className="h-full border-border/80 shadow-sm transition-all hover:border-brand-primary/30 hover:shadow-md">
-                <CardContent className="flex h-full flex-col p-5">
-                  <div className="mb-3 flex size-10 items-center justify-center rounded-lg bg-brand-accent/15">
-                    <Icon className="size-5 text-brand-primary" aria-hidden />
-                  </div>
-                  <h3 className="font-semibold text-brand-slate">{feature.title}</h3>
-                  <dl className="mt-3 flex flex-1 flex-col gap-2 text-sm">
-                    <div>
-                      <dt className="font-medium text-brand-slate/80">Qué hace</dt>
-                      <dd className="text-muted-foreground">{feature.what}</dd>
-                    </div>
-                    <div>
-                      <dt className="font-medium text-brand-slate/80">Problema</dt>
-                      <dd className="text-muted-foreground">{feature.problem}</dd>
-                    </div>
-                    <div>
-                      <dt className="font-medium text-brand-slate/80">Resultado</dt>
-                      <dd className="text-muted-foreground">{feature.result}</dd>
-                    </div>
-                  </dl>
-                </CardContent>
-              </Card>
-            </m.div>
+              <Icon className="mb-3 size-5 text-steel" aria-hidden />
+              <h3 className="font-heading text-lg font-bold text-navy">{feature.title}</h3>
+              <p className="mt-2 text-sm text-muted-foreground">{feature.result}</p>
+            </article>
           );
         })}
       </div>
 
-      <div className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row">
-        <CtaButton variant="trial" />
-        <CtaButton variant="demo" />
-        <CtaButton variant="advisor" />
+      <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {rowB.map((feature, i) => {
+          const Icon = iconMap[feature.icon];
+          return (
+            <article
+              key={feature.id}
+              className={`rounded-xl p-5 ${i % 2 === 0 ? "bg-copper/8" : "bg-steel/8"}`}
+            >
+              <Icon className="mb-2 size-4 text-navy" aria-hidden />
+              <h3 className="text-sm font-semibold text-navy">{feature.title}</h3>
+            </article>
+          );
+        })}
+      </div>
+
+      <div className="mt-14">
+        <SectionCta
+          location="after_features"
+          title="Evalúa si NuveraPRO se adapta a tu empresa."
+          whatsappLabel={ctaLabels.evaluate}
+          secondaryLabel={ctaLabels.demo}
+        />
       </div>
     </SectionWrapper>
   );

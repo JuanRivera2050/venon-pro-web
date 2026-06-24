@@ -1,12 +1,20 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Inter, Manrope, Geist_Mono } from "next/font/google";
 import { siteConfig } from "@/config/site";
 import { AttributionProvider } from "@/components/providers/attribution-provider";
+import { MotionProvider } from "@/components/providers/motion-provider";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const inter = Inter({
+  variable: "--font-inter",
   subsets: ["latin"],
+  display: "swap",
+});
+
+const manrope = Manrope({
+  variable: "--font-manrope",
+  subsets: ["latin"],
+  display: "swap",
 });
 
 const geistMono = Geist_Mono({
@@ -91,7 +99,7 @@ export default function RootLayout({
   return (
     <html
       lang="es"
-      className={`${geistSans.variable} ${geistMono.variable} scroll-smooth antialiased`}
+      className={`${inter.variable} ${manrope.variable} ${geistMono.variable} scroll-smooth antialiased`}
     >
       <head>
         <script
@@ -100,7 +108,9 @@ export default function RootLayout({
         />
       </head>
       <body className="min-h-screen bg-background font-sans text-foreground">
-        <AttributionProvider>{children}</AttributionProvider>
+        <MotionProvider>
+          <AttributionProvider>{children}</AttributionProvider>
+        </MotionProvider>
       </body>
     </html>
   );
