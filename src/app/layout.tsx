@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Inter, Manrope, Geist_Mono } from "next/font/google";
+import { Inter, Oswald, Bebas_Neue, Geist_Mono } from "next/font/google";
 import { siteConfig } from "@/config/site";
 import { AttributionProvider } from "@/components/providers/attribution-provider";
 import { MotionProvider } from "@/components/providers/motion-provider";
@@ -11,9 +11,17 @@ const inter = Inter({
   display: "swap",
 });
 
-const manrope = Manrope({
-  variable: "--font-manrope",
+const oswald = Oswald({
+  variable: "--font-oswald",
   subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  display: "swap",
+});
+
+const bebas = Bebas_Neue({
+  variable: "--font-bebas",
+  subsets: ["latin"],
+  weight: "400",
   display: "swap",
 });
 
@@ -56,6 +64,10 @@ export const metadata: Metadata = {
     index: true,
     follow: true,
   },
+  icons: {
+    icon: siteConfig.logos.darkOnLight,
+    apple: siteConfig.logos.darkOnLight,
+  },
 };
 
 const structuredData = {
@@ -73,7 +85,7 @@ const structuredData = {
       name: siteConfig.channelName,
       url: siteConfig.canonicalUrl,
       description: siteConfig.tagline,
-      email: siteConfig.contactEmail,
+      email: siteConfig.salesEmail,
     },
     {
       "@type": "SoftwareApplication",
@@ -99,9 +111,15 @@ export default function RootLayout({
   return (
     <html
       lang="es"
-      className={`${inter.variable} ${manrope.variable} ${geistMono.variable} scroll-smooth antialiased`}
+      className={`${inter.variable} ${oswald.variable} ${bebas.variable} ${geistMono.variable} scroll-smooth antialiased`}
     >
       <head>
+        <link
+          rel="preload"
+          as="image"
+          href={siteConfig.heroImage}
+          fetchPriority="high"
+        />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}

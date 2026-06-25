@@ -34,7 +34,7 @@ export function validateDemoForm(data: DemoFormData): FormErrors {
 
 export function buildDemoWhatsAppMessage(data: DemoFormData): string {
   return [
-    "Hola Juan, quiero solicitar una demostración de NuveraPRO.",
+    "Hola Juan, quiero solicitar una demostración de VENON PRO.",
     "",
     `Nombre: ${data.name}`,
     `Empresa: ${data.company}`,

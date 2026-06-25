@@ -34,15 +34,15 @@ export function WhatsAppFloatingButton() {
       className="fixed bottom-6 right-6 z-40 hidden md:block"
     >
       <div className="flex flex-col items-end gap-2">
-        <span className="rounded-full border border-navy/10 bg-ivory px-3 py-1 text-[11px] font-semibold text-navy shadow-card">
-          Respuesta comercial
+        <span className="rounded-sm border border-white/10 bg-venon-black px-3 py-1 text-[10px] font-semibold uppercase tracking-wider text-white/60 shadow-card">
+          WhatsApp directo
         </span>
         <WhatsAppCTA
           placement="floating"
-          variant="navy"
+          variant="floating"
           size="md"
           location="floating_desktop"
-          className="shadow-elevated"
+          showArrow={false}
         />
       </div>
     </m.div>

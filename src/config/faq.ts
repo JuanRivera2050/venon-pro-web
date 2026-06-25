@@ -24,8 +24,7 @@ export const faqItems = [
   },
   {
     question: "¿Puedo usarlo desde distintos dispositivos?",
-    answer:
-      "Sí. NuveraPRO funciona online desde computador, tablet o móvil con conexión a internet.",
+    answer: `Sí. ${siteConfig.productName} funciona online desde computador, tablet o móvil con conexión a internet.`,
     whatsapp: false,
   },
   {
@@ -41,8 +40,7 @@ export const faqItems = [
   },
   {
     question: "¿Cómo se define el plan?",
-    answer:
-      "El plan mensual depende de la cantidad de marcas de perfiles que utiliza tu empresa. En aluminio, las series pueden agruparse según la estructura comercial de NuveraPRO.",
+    answer: `El plan mensual depende de la cantidad de marcas de perfiles que utiliza tu empresa. En aluminio, las series pueden agruparse según la estructura comercial de ${siteConfig.productName}.`,
     whatsapp: true,
   },
   {

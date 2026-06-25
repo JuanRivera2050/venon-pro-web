@@ -6,7 +6,7 @@ import { Footer } from "@/components/layout/footer";
 
 export const metadata: Metadata = {
   title: `Términos de uso | ${siteConfig.channelName}`,
-  description: `Términos de uso de ${siteConfig.channelName}, canal comercial de ${siteConfig.productName} en Latinoamérica.`,
+  description: `Términos de uso de ${siteConfig.brandName} (${siteConfig.brandDomain}).`,
   robots: { index: true, follow: true },
 };
 
@@ -32,11 +32,11 @@ export default function TermsPage() {
           </section>
 
           <section>
-            <h2 className="text-xl font-semibold text-brand-slate">2. Relación con NuveraPRO</h2>
+            <h2 className="text-xl font-semibold text-brand-slate">2. Servicio</h2>
             <p className="mt-2 leading-relaxed">
               La contratación, facturación, implementación, capacitación y soporte
-              de {siteConfig.productName} son responsabilidad exclusiva de
-              NuveraPRO, conforme a sus condiciones comerciales vigentes.
+              de {siteConfig.productName} se realizan conforme a las condiciones
+              comerciales vigentes del servicio.
             </p>
           </section>
 
@@ -68,8 +68,8 @@ export default function TermsPage() {
             <h2 className="text-xl font-semibold text-brand-slate">6. Contacto</h2>
             <p className="mt-2 leading-relaxed">
               Para consultas sobre estos términos, escribe a{" "}
-              <a href={`mailto:${siteConfig.contactEmail}`} className="text-brand-primary hover:underline">
-                {siteConfig.contactEmail}
+              <a href={`mailto:${siteConfig.salesEmail}`} className="text-brand-primary hover:underline">
+                {siteConfig.salesEmail}
               </a>
               .
             </p>

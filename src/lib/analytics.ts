@@ -16,7 +16,14 @@ export type ConversionEvent =
   | "plans_click"
   | "form_started"
   | "form_completed"
-  | "external_nuvera_click";
+  | "external_nuvera_click"
+  | "platform_access_click"
+  | "contact_form_started"
+  | "contact_email_submit"
+  | "contact_email_success"
+  | "contact_email_error"
+  | "contact_whatsapp_click"
+  | "webmail_internal_click";
 
 type EventProperties = Record<string, string | number | boolean | undefined>;
 

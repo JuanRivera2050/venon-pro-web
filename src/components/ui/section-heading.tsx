@@ -44,7 +44,7 @@ export function SectionHeading({
     <Wrapper
       {...motionProps}
       className={cn(
-        "mb-10 md:mb-14",
+        "mb-10 md:mb-12",
         align === "center" && "mx-auto max-w-3xl text-center",
         className
       )}
@@ -52,23 +52,19 @@ export function SectionHeading({
       {eyebrow && (
         <p
           className={cn(
-            "mb-4 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em]",
-            dark ? "text-copper" : "text-steel"
+            "mb-3 text-xs font-semibold uppercase tracking-[0.2em]",
+            dark ? "text-white/45" : "text-venon-steel"
           )}
         >
-          <span
-            className={cn("inline-block h-px w-8", dark ? "bg-copper/60" : "bg-copper/50")}
-            aria-hidden
-          />
           {eyebrow}
         </p>
       )}
       <h2
         id={id}
         className={cn(
-          "font-heading text-balance font-bold tracking-tight",
-          size === "large" ? "text-section-title" : "text-3xl md:text-4xl lg:text-[2.75rem] lg:leading-[1.12]",
-          dark ? "text-white" : "text-navy"
+          "font-heading text-balance font-bold",
+          size === "large" ? "text-section-title" : "text-2xl md:text-3xl lg:text-4xl",
+          dark ? "text-white" : "text-venon-black"
         )}
       >
         {title}
@@ -78,7 +74,7 @@ export function SectionHeading({
           className={cn(
             "mt-4 max-w-2xl text-pretty text-lead",
             align === "center" && "mx-auto",
-            dark ? "text-white/72" : "text-muted-foreground"
+            dark ? "text-white/55" : "text-venon-steel"
           )}
         >
           {description}

@@ -1,92 +1,100 @@
 /**
- * Configuración central del canal comercial.
+ * Configuración central de VENON PRO.
  * Modifica aquí URLs, contacto y textos legales sin tocar componentes.
  */
 
 export const siteConfig = {
-  channelName: "Ventanas Pro LATAM",
-  tagline:
-    "Tecnología para cotizar y fabricar ventanas con mayor precisión.",
-  productName: "NuveraPRO",
+  brandName: "VENON PRO",
+  brandDomain: "www.venon.pro",
+  channelName: "VENON PRO",
+  tagline: "Software de cotización de ventanas.",
+  productName: "VENON PRO",
 
-  /** URL canónica del sitio — PENDIENTE: confirmar dominio definitivo */
-  canonicalUrl: "https://ventanasprolatam.com",
+  canonicalUrl: "https://www.venon.pro",
 
-  /** PENDIENTE: URL oficial de registro en NuveraPRO */
-  nuveraSignupUrl: "https://nuverapro.com/registro-PENDIENTE",
+  platformUrl: "https://app.venon.pro",
 
-  /** PENDIENTE: URL de acceso para clientes existentes */
-  nuveraLoginUrl: "https://nuverapro.com/login-PENDIENTE",
+  /** Imagen principal del hero */
+  heroImage: "/images/hero-venon-pvc.png",
 
-  /** Ancla interna al formulario de demostración */
-  demoUrl: "#solicitar-demo",
+  /** Logos oficiales de marca (misma proporción 1536×1024) */
+  logos: {
+    /** Logo blanco — usar sobre fondos oscuros o negros */
+    lightOnDark: "/images/logo-venon.prow.png",
+    /** Logo negro — usar sobre fondos claros o blancos */
+    darkOnLight: "/images/logo-venon-probk.png",
+  },
+  logoWidth: 1536,
+  logoHeight: 1024,
 
-  /** Número WhatsApp para enlace wa.me (sin + ni espacios) */
+  demoUrl: "#contacto",
+
   whatsappNumber: "56954232028",
 
-  /** Número visible en la interfaz */
   whatsappDisplay: "+56 9 5423 2028",
 
-  /** Mensaje inicial por defecto */
   whatsappMessage:
-    "Hola Juan, quiero conocer NuveraPRO para mi empresa de ventanas.",
+    "Hola, quiero conocer VENON PRO para cotizar ventanas en mi empresa.",
 
-  /** URL base de WhatsApp con mensaje por defecto codificado */
   whatsappUrl:
-    "https://wa.me/56954232028?text=Hola%20Juan%2C%20quiero%20conocer%20NuveraPRO%20para%20mi%20empresa%20de%20ventanas.",
+    "https://wa.me/56954232028?text=Hola%2C%20quiero%20conocer%20VENON%20PRO%20para%20cotizar%20ventanas%20en%20mi%20empresa.",
 
-  /** Mensajes contextuales para distintos puntos de conversión */
   whatsappMessages: {
     default:
-      "Hola Juan, quiero conocer NuveraPRO para mi empresa de ventanas.",
-    hero: "Hola Juan, quiero conocer NuveraPRO para mi empresa de ventanas.",
+      "Hola, quiero conocer VENON PRO para cotizar ventanas en mi empresa.",
+    hero: "Hola, quiero conocer VENON PRO para cotizar ventanas en mi empresa.",
     transformation:
-      "Hola Juan, quiero ver este proceso aplicado a mi empresa de ventanas.",
-    trial: "Hola Juan, quiero solicitar la prueba de 15 días de NuveraPRO.",
-    demo: "Hola Juan, quiero solicitar una demostración de NuveraPRO.",
-    faq: "Hola Juan, tengo una consulta sobre NuveraPRO para mi empresa de ventanas.",
-    plans:
-      "Hola Juan, quiero conocer los planes disponibles de NuveraPRO para mi empresa.",
-    pvc: "Hola Juan, quiero evaluar NuveraPRO para cotizar ventanas de PVC.",
-    aluminio:
-      "Hola Juan, quiero evaluar NuveraPRO para cotizar ventanas de aluminio.",
-    taller: "Hola Juan, tengo un taller pequeño y quiero conocer NuveraPRO.",
+      "Hola, quiero ver cómo VENON PRO puede acelerar las cotizaciones en mi taller.",
+    trial: "Hola, quiero solicitar acceso de prueba a VENON PRO.",
+    demo: "Hola, quiero solicitar una demostración de VENON PRO.",
+    faq: "Hola, tengo una consulta sobre VENON PRO.",
+    plans: "Hola, quiero conocer los planes de VENON PRO.",
+    pvc: "Hola, quiero evaluar VENON PRO para ventanas de PVC.",
+    aluminio: "Hola, quiero evaluar VENON PRO para ventanas de aluminio.",
+    taller: "Hola, tengo un taller pequeño y quiero conocer VENON PRO.",
     crecimiento:
-      "Hola Juan, tengo una empresa en crecimiento y quiero conocer NuveraPRO.",
+      "Hola, tengo una empresa mediana y quiero conocer VENON PRO.",
     consolidado:
-      "Hola Juan, soy un fabricante consolidado y quiero conocer NuveraPRO.",
+      "Hola, soy un fabricante consolidado y quiero conocer VENON PRO.",
   },
 
-  contactEmail: "contacto@ventanasprolatam.com",
+  contactEmail: "contacto@venon.pro",
 
-  nuveraWebsiteUrl: "https://nuverapro.com",
+  /** Correo comercial para solicitudes de contacto */
+  salesEmail: "ventas@venon.pro",
 
-  channelParam: "ventanasprolatam",
+  /** Endpoint PHP para envío de formulario (Hostinger) */
+  contactEndpoint: "/api/contacto.php",
 
-  /** Vacío = el formulario redirige a WhatsApp */
-  formEndpoint: "" as string,
+  /** Webmail interno Hostinger */
+  webmailUrl: "https://mail.hostinger.com/auth/login",
+
+  nuveraWebsiteUrl: "https://www.venon.pro",
+
+  channelParam: "venonpro",
+
+  /** @deprecated Usar contactEndpoint */
+  formEndpoint: "/api/contacto.php" as string,
 
   trialDays: 15,
 
   commercialNotice:
-    "Ventanas Pro LATAM opera como canal de difusión y acompañamiento comercial. La contratación, facturación, implementación, capacitación y soporte del software son realizados por NuveraPRO conforme a sus condiciones comerciales vigentes.",
+    "VENON PRO es software de cotización para fabricantes de ventanas. La contratación, implementación y soporte se realizan conforme a las condiciones comerciales vigentes.",
 
   seo: {
-    title:
-      "Software para cotizar ventanas PVC y aluminio | Ventanas Pro LATAM",
+    title: "VENON PRO — Software de cotización de ventanas",
     description:
-      "Cotiza ventanas en minutos con NuveraPRO. Software online para fabricantes: cotizaciones profesionales, listado de materiales, resumen de vidrios y pautas de corte. Canal de acompañamiento para Latinoamérica.",
+      "Cotiza ventanas PVC y aluminio en minutos. VENON PRO: precisión, control y más ventas con menos esfuerzo. www.venon.pro",
     keywords: [
-      "software para cotizar ventanas",
-      "cotizador para ventanas PVC",
-      "cotizador para ventanas de aluminio",
-      "software para fabricantes de ventanas",
-      "programa para calcular materiales de ventanas",
-      "listado de materiales para ventanas",
-      "pautas de corte PVC aluminio",
-      "software ventanas Latinoamérica",
+      "software cotización ventanas",
+      "cotizador ventanas PVC",
+      "cotizador ventanas aluminio",
+      "VENON PRO",
+      "venon.pro",
+      "software fabricantes ventanas",
+      "pautas de corte ventanas",
     ],
-    ogImage: "/images/og-cover-PENDIENTE.jpg",
+    ogImage: "/images/hero-venon-pvc.png",
   },
 } as const;
 

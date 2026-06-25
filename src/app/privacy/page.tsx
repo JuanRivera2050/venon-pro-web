@@ -6,7 +6,7 @@ import { Footer } from "@/components/layout/footer";
 
 export const metadata: Metadata = {
   title: `Política de privacidad | ${siteConfig.channelName}`,
-  description: `Política de privacidad de ${siteConfig.channelName}, canal comercial de ${siteConfig.productName} en Latinoamérica.`,
+  description: `Política de privacidad de ${siteConfig.brandName} (${siteConfig.brandDomain}).`,
   robots: { index: true, follow: true },
 };
 
@@ -27,8 +27,8 @@ export default function PrivacyPage() {
               {siteConfig.channelName} opera como canal de difusión y acompañamiento
               comercial para {siteConfig.productName} en Latinoamérica. Puedes
               contactarnos en{" "}
-              <a href={`mailto:${siteConfig.contactEmail}`} className="text-brand-primary hover:underline">
-                {siteConfig.contactEmail}
+              <a href={`mailto:${siteConfig.salesEmail}`} className="text-brand-primary hover:underline">
+                {siteConfig.salesEmail}
               </a>
               .
             </p>
@@ -58,8 +58,8 @@ export default function PrivacyPage() {
             <h2 className="text-xl font-semibold text-brand-slate">4. Almacenamiento</h2>
             <p className="mt-2 leading-relaxed">
               En esta versión del sitio, los datos del formulario se envían por
-              WhatsApp o correo según la configuración activa. No almacenamos datos
-              en servidores propios en esta etapa.
+              correo a través del endpoint de contacto o por WhatsApp, según la
+              acción elegida por el usuario.
             </p>
           </section>
 
@@ -77,7 +77,7 @@ export default function PrivacyPage() {
             <h2 className="text-xl font-semibold text-brand-slate">6. Tus derechos</h2>
             <p className="mt-2 leading-relaxed">
               Puedes solicitar acceso, rectificación o eliminación de tus datos
-              escribiendo a {siteConfig.contactEmail}.
+              escribiendo a {siteConfig.salesEmail}.
             </p>
           </section>
         </div>

@@ -161,34 +161,20 @@ export const companyProfiles = [
   {
     id: "taller",
     title: "Taller pequeño",
-    headline: "Cotiza profesionalmente sin depender de planillas complejas.",
-    points: [
-      "Organiza medidas y cotizaciones en un solo lugar.",
-      "Presenta propuestas más claras a tus clientes.",
-      "Reduce tareas manuales en el día a día del taller.",
-    ],
+    headline: "Cotiza mejor sin planillas.",
+    points: ["Propuestas claras. Menos trabajo manual."],
   },
   {
     id: "crecimiento",
-    title: "Empresa en crecimiento",
-    headline:
-      "Ordena información, materiales y procesos para responder más rápido.",
-    points: [
-      "Estandariza cómo se cotiza en tu equipo.",
-      "Facilita el traspaso entre venta y fabricación.",
-      "Accede a proyectos desde distintos dispositivos.",
-    ],
+    title: "Empresa mediana",
+    headline: "Más velocidad entre venta y taller.",
+    points: ["Un solo flujo. Todo el equipo alineado."],
   },
   {
     id: "consolidado",
     title: "Fabricante consolidado",
-    headline:
-      "Estandariza cotizaciones y facilita el trabajo entre áreas y dispositivos.",
-    points: [
-      "Centraliza información de múltiples proyectos.",
-      "Mantén coherencia en documentos comerciales.",
-      "Escala el uso según las marcas que empleas.",
-    ],
+    headline: "Estandariza a escala.",
+    points: ["Control total. Múltiples proyectos."],
   },
 ] as const;
 

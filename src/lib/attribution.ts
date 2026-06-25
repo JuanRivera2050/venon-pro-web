@@ -58,7 +58,7 @@ function buildAttributionRef(): string {
   return parts.join(" | ");
 }
 
-export function buildNuveraUrl(baseUrl: string): string {
+export function buildAttributedUrl(baseUrl: string): string {
   if (!baseUrl || baseUrl.includes("PENDIENTE")) {
     return "#enlaces-pendientes";
   }
@@ -77,6 +77,13 @@ export function buildNuveraUrl(baseUrl: string): string {
   } catch {
     return baseUrl;
   }
+}
+
+/** @deprecated Usar buildAttributedUrl */
+export const buildNuveraUrl = buildAttributedUrl;
+
+export function buildPlatformUrl(): string {
+  return buildAttributedUrl(siteConfig.platformUrl);
 }
 
 /**

@@ -5,27 +5,33 @@ type SectionWrapperProps = {
   id?: string;
   children: React.ReactNode;
   className?: string;
-  variant?: "light" | "ivory" | "dark" | "navy" | "graphite" | "muted" | "deep";
+  variant?: "light" | "ivory" | "white" | "offwhite" | "dark" | "navy" | "black" | "graphite" | "muted" | "deep";
   pattern?: "grid" | "blueprint" | "none";
   ariaLabelledby?: string;
   fullWidth?: boolean;
 };
 
 const variantClasses = {
-  light: "bg-[#fdfbf7] text-foreground",
-  ivory: "bg-ivory text-foreground",
-  dark: "bg-navy text-white",
-  navy: "bg-navy text-white",
-  graphite: "bg-graphite text-white",
-  deep: "bg-graphite text-white",
-  muted: "bg-[#ebe6dc] text-foreground",
+  light: "bg-white text-foreground",
+  ivory: "bg-venon-offwhite text-foreground",
+  white: "bg-white text-foreground",
+  offwhite: "bg-venon-offwhite text-foreground",
+  dark: "bg-venon-black text-white",
+  navy: "bg-venon-black text-white",
+  black: "bg-venon-black text-white",
+  graphite: "bg-venon-carbon text-white",
+  deep: "bg-venon-carbon text-white",
+  muted: "bg-venon-offwhite text-foreground",
 };
 
 const patternVariant = {
   light: "light" as const,
   ivory: "light" as const,
+  white: "light" as const,
+  offwhite: "light" as const,
   dark: "dark" as const,
   navy: "dark" as const,
+  black: "dark" as const,
   graphite: "dark" as const,
   deep: "dark" as const,
   muted: "light" as const,
@@ -35,7 +41,7 @@ export function SectionWrapper({
   id,
   children,
   className,
-  variant = "ivory",
+  variant = "white",
   pattern = "none",
   ariaLabelledby,
   fullWidth,
@@ -45,7 +51,7 @@ export function SectionWrapper({
       id={id}
       aria-labelledby={ariaLabelledby}
       className={cn(
-        "relative overflow-hidden py-16 md:py-24 lg:py-28",
+        "relative overflow-hidden py-16 md:py-20 lg:py-24",
         variantClasses[variant],
         className
       )}
@@ -54,7 +60,7 @@ export function SectionWrapper({
         <TechnicalGrid variant={patternVariant[variant]} density="coarse" />
       )}
       {pattern === "blueprint" && (
-        <div className="pointer-events-none absolute inset-0 blueprint-lines opacity-40" aria-hidden />
+        <div className="pointer-events-none absolute inset-0 venon-grid-dark opacity-30" aria-hidden />
       )}
       <div
         className={cn(

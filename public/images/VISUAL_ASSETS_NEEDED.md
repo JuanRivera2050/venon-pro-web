@@ -1,45 +1,37 @@
-# Recursos visuales necesarios
+# Recursos visuales — VENON PRO
 
-Imágenes y fotografías pendientes para completar la identidad premium de la landing.
-Mientras no existan, el sitio utiliza composiciones SVG, mockups y capas gráficas.
+La landing usa composición gráfica SVG, mockups y formas orgánicas (`SymbioteShapes`) como base visual premium. Sustituir por fotografía real cuando esté disponible.
 
-## Prioridad alta
+## Integrados
 
-| ID | Descripción | Uso sugerido | Formato | Dimensiones |
-|----|-------------|--------------|---------|-------------|
-| `hero-taller-pvc` | Operario midiendo vano o marco de ventana PVC en taller | Hero / sección problema | WebP | 1600×1200 |
-| `perfiles-aluminio` | Perfiles de aluminio apilados o en corte | Sección transformación | WebP | 1400×900 |
-| `cotizacion-tablet` | Tablet o notebook mostrando cotización en taller (sin UI inventada) | Sección beneficios | WebP | 1200×900 |
-| `ventana-terminada` | Ventana PVC o aluminio instalada, luz natural | Perfiles de empresa | WebP | 1200×800 |
-| `og-cover` | Portada Open Graph con logo, navy y cobre | SEO / redes | JPG | 1200×630 |
+| Recurso | Ubicación |
+|---------|-----------|
+| `hero-venon-pvc.png` | Hero — fondo principal (`/images/hero-venon-pvc.png`) |
+| `SymbioteTendrils` / `HeroScene` | Legacy — ya no usados en hero (imagen los reemplaza) |
+| `VenonLogo` | Header, Footer, Cierre |
 
-## Prioridad media
+## Fotografías sugeridas (opcional)
 
-| ID | Descripción | Uso sugerido |
-|----|-------------|--------------|
-| `vidrio-corte` | Operario o mesa con vidrio y regla | Flujo fabricación |
-| `pauta-corte-papel` | Pauta técnica impresa sobre mesa de trabajo | Sección problema (contraste antes/después) |
-| `taller-fabricacion` | Vista amplia de taller de ventanas, sin personas genéricas de stock | Fondo editorial LATAM |
-| `perfiles-pvc-color` | Perfiles PVC blancos o color en estantería | Selector PVC en perfiles |
+Exportar a `public/images/venon/` en WebP optimizado:
 
-## Restricciones creativas
+1. **hero-taller.webp** — Taller de ventanas, operario midiendo. Composición oscura. 1920×1080.
+2. **perfil-aluminio.webp** — Perfiles apilados, luz lateral dramática. 1200×800.
+3. **ventana-instalada.webp** — Ventana terminada, ambiente técnico limpio. 1400×900.
+4. **og-venon-pro.jpg** — Imagen Open Graph con logo VENON PRO sobre fondo negro. 1200×630.
 
-- No usar ejecutivos de stock, apretones de manos ni oficinas corporativas.
-- No usar imágenes abstractas de IA ni centros de datos.
-- Preferir talleres reales, materiales, herramientas, medición y fabricación.
-- Mantener paleta compatible: navy `#0B2239`, ivory `#F7F4EE`, copper `#C9873A`.
-- Tratar imágenes con overlay navy al 40–60 % cuando se usen como fondo.
+## Cómo integrar fotos
 
-## Ubicación en el proyecto
+1. Colocar archivo en `public/images/venon/`.
+2. Usar en componente con `next/image` o `<img>` (export estático, `unoptimized: true`).
+3. Mantener overlay oscuro para legibilidad.
 
-Colocar archivos finales en:
+## Restricciones
 
-```
-public/images/
-  hero/
-  taller/
-  materiales/
-  og-cover.jpg
-```
+- No oficinas genéricas ni apretones de manos.
+- No material del personaje Venom ni referencias oficiales.
+- Sí: fabricación, perfiles, ventanas, entorno productivo.
+- Paleta: negro, blanco, grises metálicos. Verde solo en CTAs WhatsApp.
 
-Actualizar referencias en componentes cuando las imágenes estén disponibles.
+## Logo definitivo
+
+Si existe archivo de logo vectorial, colocar en `public/images/venon/logo.svg` y actualizar `VenonLogo` para usarlo.

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 550" role="img" aria-label="Taller de fabricación de ventanas">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#141A20"/>
+      <stop offset="100%" stop-color="#0B2239"/>
+    </linearGradient>
+    <linearGradient id="copper" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#C9873A" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#C9873A" stop-opacity="0.2"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="550" fill="url(#bg)"/>
+  <g stroke="#C9873A" stroke-opacity="0.12" stroke-width="1">
+    <path d="M0 80 H800 M0 160 H800 M0 240 H800 M0 320 H800 M0 400 H800 M0 480 H800"/>
+    <path d="M80 0 V550 M160 0 V550 M240 0 V550 M320 0 V550 M400 0 V550 M480 0 V550 M560 0 V550 M640 0 V550 M720 0 V550"/>
+  </g>
+  <rect x="120" y="180" width="280" height="220" rx="8" fill="#244A68" fill-opacity="0.35" stroke="#C9873A" stroke-opacity="0.4" stroke-width="2"/>
+  <rect x="150" y="210" width="90" height="160" fill="none" stroke="#F7F4EE" stroke-opacity="0.5" stroke-width="3"/>
+  <rect x="260" y="210" width="110" height="160" fill="none" stroke="#F7F4EE" stroke-opacity="0.5" stroke-width="3"/>
+  <line x1="315" y1="210" x2="315" y2="370" stroke="#F7F4EE" stroke-opacity="0.35" stroke-width="2"/>
+  <circle cx="520" cy="320" r="70" fill="#244A68" fill-opacity="0.5" stroke="#C9873A" stroke-opacity="0.5"/>
+  <path d="M490 340 L520 300 L550 340 L520 360 Z" fill="#C9873A" fill-opacity="0.6"/>
+  <rect x="600" y="140" width="140" height="8" rx="4" fill="url(#copper)"/>
+  <text x="40" y="60" fill="#F7F4EE" fill-opacity="0.85" font-family="system-ui,sans-serif" font-size="22" font-weight="700">Taller de fabricación</text>
+  <text x="40" y="90" fill="#C9873A" font-family="system-ui,sans-serif" font-size="14">PVC · Aluminio · Medición en obra</text>
+</svg>

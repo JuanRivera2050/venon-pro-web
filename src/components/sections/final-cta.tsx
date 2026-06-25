@@ -2,61 +2,61 @@
 
 import { useReducedMotion } from "motion/react";
 import * as m from "motion/react-m";
+import { ctaLabels, links } from "@/lib/links";
 import { siteConfig } from "@/config/site";
-import { ctaLabels } from "@/lib/links";
 import { SectionWrapper } from "@/components/ui/section-wrapper";
-import { Highlight, HighlightedTitle } from "@/components/ui/highlighted-title";
+import { SymbioteShapes } from "@/components/visual/symbiote-shapes";
+import { BrandLogo } from "@/components/branding/BrandLogo";
 import { WhatsAppCTA } from "@/components/conversion/whatsapp-cta";
-import { CtaButton } from "@/components/ui/cta-button";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 
 export function FinalCTA() {
   const reduceMotion = useReducedMotion();
 
   return (
-    <SectionWrapper variant="navy" className="relative text-center" fullWidth>
-      <div className="pointer-events-none absolute inset-0 hero-halo opacity-60" aria-hidden />
-      <div className="pointer-events-none absolute inset-0 blueprint-lines-subtle opacity-25" aria-hidden />
+    <SectionWrapper variant="black" className="relative text-center" fullWidth>
+      <SymbioteShapes variant="section" className="opacity-60" />
 
       <m.div
-        initial={reduceMotion ? false : { opacity: 0, y: 20 }}
+        initial={reduceMotion ? false : { opacity: 0, y: 16 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
-        transition={{ duration: 0.55 }}
-        className="relative mx-auto max-w-3xl"
+        className="relative mx-auto max-w-2xl"
       >
-        <HighlightedTitle as="h2" className="text-section-title text-white">
-          Tu próxima cotización puede comenzar de una{" "}
-          <Highlight variant="underline">manera diferente</Highlight>.
-        </HighlightedTitle>
+        <BrandLogo
+          variant="dark"
+          size="lg"
+          showDomain
+          className="mx-auto mb-8 items-center"
+          imageClassName="object-center"
+        />
 
-        <p className="mx-auto mt-6 max-w-2xl text-pretty text-lead text-white/72">
-          Cuéntanos cómo trabaja tu empresa y revisemos juntos si {siteConfig.productName} se
-          adapta a tu operación.
+        <h2 className="text-section-title text-white">Cotiza de otra manera.</h2>
+
+        <p className="mx-auto mt-4 max-w-md text-base text-white/50">
+          Más ventas. Menos esfuerzo. Empieza hoy.
         </p>
 
-        <div className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row">
+        <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
           <WhatsAppCTA
             placement="inline"
-            label={ctaLabels.whatsappPrimary}
-            variant="copper"
+            label={ctaLabels.whatsappShort}
+            variant="hero"
             size="lg"
             location="final_cta"
-            className="min-w-[280px]"
           />
-          <CtaButton
-            variant="demo"
-            label={ctaLabels.demo}
-            tracking={{ event: "demo_request_click", location: "final_cta" }}
-            className="min-h-13 border-white/20 bg-white/6 px-8 text-white hover:bg-white/10"
-          />
+          <Link
+            href={links.demo}
+            className="inline-flex min-h-14 items-center gap-2 rounded-sm border border-white/18 px-6 text-sm font-semibold uppercase tracking-wider text-white hover:bg-white/8"
+          >
+            {ctaLabels.demo}
+            <ArrowRight className="size-4" aria-hidden />
+          </Link>
         </div>
 
-        <p className="mx-auto mt-6 max-w-xl text-sm text-white/50">
-          {siteConfig.productName} realiza la contratación, implementación, capacitación y soporte.
-        </p>
+        <p className="mt-6 font-mono text-xs text-white/30">{siteConfig.brandDomain}</p>
       </m.div>
-
-      <div className="copper-rule mx-auto mt-14 max-w-xs opacity-50" aria-hidden />
     </SectionWrapper>
   );
 }
